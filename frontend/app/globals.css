@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 0.35rem);
+  --radius-md: calc(var(--radius) - 0.15rem);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.5rem);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+}
+
+:root {
+  --background: hsl(42 38% 97%);
+  --foreground: hsl(220 26% 13%);
+  --card: hsl(0 0% 100% / 0.76);
+  --card-foreground: hsl(220 26% 13%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(220 26% 13%);
+  --primary: hsl(218 45% 19%);
+  --primary-foreground: hsl(42 38% 98%);
+  --secondary: hsl(35 39% 91%);
+  --secondary-foreground: hsl(220 26% 13%);
+  --muted: hsl(35 30% 93%);
+  --muted-foreground: hsl(220 12% 40%);
+  --accent: hsl(18 72% 57%);
+  --accent-foreground: hsl(42 38% 98%);
+  --destructive: hsl(0 72% 52%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(24 20% 84%);
+  --input: hsl(28 26% 90%);
+  --ring: hsl(18 72% 57%);
+  --radius: 1.25rem;
+  --font-sans: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+}
+
+.dark {
+  --background: hsl(218 31% 10%);
+  --foreground: hsl(36 22% 92%);
+  --card: hsl(219 27% 14% / 0.82);
+  --card-foreground: hsl(36 22% 92%);
+  --popover: hsl(220 27% 11%);
+  --popover-foreground: hsl(36 22% 92%);
+  --primary: hsl(36 27% 93%);
+  --primary-foreground: hsl(220 26% 14%);
+  --secondary: hsl(217 21% 18%);
+  --secondary-foreground: hsl(36 22% 92%);
+  --muted: hsl(217 18% 18%);
+  --muted-foreground: hsl(32 12% 70%);
+  --accent: hsl(16 76% 60%);
+  --accent-foreground: hsl(220 26% 14%);
+  --destructive: hsl(0 66% 58%);
+  --destructive-foreground: hsl(36 22% 92%);
+  --border: hsl(217 18% 22%);
+  --input: hsl(217 18% 22%);
+  --ring: hsl(16 76% 60%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground font-sans antialiased;
+    background-image:
+      radial-gradient(circle at top, hsl(20 84% 82% / 0.28), transparent 26%),
+      radial-gradient(circle at 80% 12%, hsl(220 34% 72% / 0.18), transparent 22%),
+      linear-gradient(180deg, hsl(42 38% 97%), hsl(36 33% 95%));
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(circle at top, hsl(16 76% 42% / 0.18), transparent 24%),
+      radial-gradient(circle at 80% 12%, hsl(211 42% 34% / 0.18), transparent 22%),
+      linear-gradient(180deg, hsl(218 31% 10%), hsl(220 28% 9%));
+  }
+
+  ::selection {
+    background: hsl(18 72% 57% / 0.24);
+  }
+}
+
+@layer components {
+  .surface-panel {
+    @apply rounded-[1.75rem] border border-white/60 bg-card shadow-[0_24px_80px_-40px_rgba(15,23,42,0.45)] backdrop-blur-xl dark:border-white/10;
+  }
+
+  .surface-hero {
+    @apply rounded-[2rem] border border-white/50 bg-white/72 shadow-[0_35px_120px_-50px_rgba(15,23,42,0.55)] backdrop-blur-2xl dark:border-white/10 dark:bg-card;
+  }
+
+  .editorial-kicker {
+    @apply inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/75 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-muted-foreground;
+  }
+
+  .hairline {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-border to-transparent;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

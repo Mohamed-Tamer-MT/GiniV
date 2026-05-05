@@ -11,3 +11,6 @@ wheels/
 .pytest_cache/
 .env.local
 data/
+frontend/node_modules/
+frontend/.next/
+frontend/.turbo/
